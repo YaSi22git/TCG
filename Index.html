@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monster TCG – Booster & Sammlung</title>
+<style>
+:root{
+  --blue:#1455c0;--blue2:#0b2f73;--yellow:#ffd21c;--red:#e53935;
+  --bg:#080b13;--panel:#111827;--panel2:#172033;--text:#f4f7ff;--muted:#a9b5ca;
+  --green:#41d98a;--gold:#ffcf33;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:var(--text);background:
+radial-gradient(circle at 20% 0%,#173b78 0,transparent 35%),radial-gradient(circle at 100% 20%,#5a1717 0,transparent 28%),#070a10;min-height:100vh}
+button,select{font:inherit} button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:rgba(7,10,16,.9);backdrop-filter:blur(14px);border-bottom:1px solid #29344a}
+.nav{max-width:1300px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:1000;font-size:23px;letter-spacing:.5px;color:var(--yellow);text-shadow:2px 2px 0 #9c1b1b}
+.nav button{border:0;border-radius:12px;padding:10px 15px;background:#1a2539;color:white;font-weight:800}
+.nav button.active{background:var(--blue);box-shadow:0 0 0 2px #4e8eff inset}
+.spacer{flex:1}.coins{background:#241f0a;border:1px solid #65551b;padding:9px 13px;border-radius:12px;color:#ffe46b;font-weight:900}
+main{max-width:1300px;margin:auto;padding:24px 18px 60px}.page{display:none}.page.active{display:block}
+.hero{padding:30px;border-radius:24px;background:linear-gradient(135deg,#102b65,#13203b 55%,#5b1717);border:1px solid #344d78;box-shadow:0 18px 60px #0007;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,52px)}.hero p{color:#d5def0;max-width:750px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.pack{position:relative;min-height:340px;padding:20px;border-radius:22px;overflow:hidden;border:1px solid #45516a;box-shadow:0 14px 40px #0008;display:flex;flex-direction:column;justify-content:space-between}
+.pack:before{content:"";position:absolute;inset:-40%;background:linear-gradient(120deg,transparent 40%,#fff5 50%,transparent 60%);transform:rotate(12deg)}
+.pack>*{position:relative}.pack.base{background:linear-gradient(145deg,#244ba5,#d22d2d)}.pack.jungle{background:linear-gradient(145deg,#176c46,#1767b6)}.pack.legend{background:linear-gradient(145deg,#25165e,#e0a915)}
+.pack-art{font-size:92px;text-align:center;filter:drop-shadow(0 10px 10px #0008)}.pack h2{margin:0;font-size:22px}.pack p{margin:6px 0;color:#e5e9f4}.price{font-weight:1000;color:#ffe16a}
+.buy{width:100%;border:0;border-radius:13px;padding:12px;background:var(--yellow);color:#171717;font-weight:1000}
+.earn{background:linear-gradient(135deg,#17263e,#102b55);padding:18px;border-radius:18px;border:1px solid #2c4772;margin-bottom:22px;display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.earn button{border:0;border-radius:11px;background:var(--green);padding:11px 15px;font-weight:1000}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.pill{padding:7px 10px;border-radius:999px;background:#182235;color:#cad5e9;font-weight:800;font-size:13px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}.filters select,.filters label{background:#121a29;border:1px solid #2c3850;color:white;border-radius:10px;padding:10px}
+.filters label{display:flex;align-items:center;gap:8px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card-wrap{perspective:1000px;min-height:330px}.card{height:330px;position:relative;border-radius:17px;transform-style:preserve-3d;transition:transform .18s,filter .2s;box-shadow:0 12px 30px #0009;overflow:hidden;border:3px solid #d5c48a}
+.card.common{background:linear-gradient(145deg,#ece9dc,#aab4c0)}.card.uncommon{background:linear-gradient(145deg,#e9e9e9,#8ea0b3)}.card.rare{background:linear-gradient(145deg,#fff1ad,#8a7b35)}.card.ultra{background:linear-gradient(145deg,#ffe76a,#bd6d00,#8e2d9d)}
+.card.rare:after,.card.ultra:after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 35%,#fff8 47%,#8df8ff8a 52%,transparent 65%);transform:rotate(15deg);animation:holo 2.8s linear infinite;pointer-events:none}
+@keyframes holo{from{transform:translateX(-20%) rotate(15deg)}to{transform:translateX(20%) rotate(15deg)}}
+.card.inactive{filter:grayscale(1);opacity:.45}.card-inner{height:100%;padding:10px;color:#111;display:flex;flex-direction:column;position:relative}
+.card-top{display:flex;justify-content:space-between;font-weight:1000;font-size:13px}.hp{font-size:15px}.type-dot{padding:2px 7px;border-radius:7px;color:#fff;font-size:11px;background:var(--type,#666)}
+.art{height:130px;margin:7px 0;border-radius:11px;display:grid;place-items:center;font-size:76px;background:radial-gradient(circle,#fff8,transparent 60%),linear-gradient(135deg,#4e79a7,#16253e);box-shadow:inset 0 0 0 2px #fff8}
+.card-name{font-weight:1000;font-size:18px}.stage{font-size:10px;font-weight:800;color:#444}.attack{margin-top:7px;padding:6px 7px;border-radius:8px;background:#fff9;font-size:11px;display:flex;justify-content:space-between;font-weight:800}.bottom{margin-top:auto;border-top:1px solid #5558;padding-top:5px;font-size:9px;display:flex;justify-content:space-between}.rarity{font-size:18px}
+.card-btn{border:0;background:#101827;color:white;border-radius:8px;padding:7px;margin-top:8px;width:100%;font-weight:800}
+.empty{padding:30px;text-align:center;color:var(--muted);background:#101827;border-radius:15px}
+.modal{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
+.modalbox{max-width:950px;width:100%;background:#101827;border:1px solid #34415b;border-radius:22px;padding:20px;box-shadow:0 30px 100px #000}
+.close{float:right;border:0;background:#29344a;color:white;border-radius:10px;padding:8px 11px}.detail{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:24px;align-items:center}.detail .card-wrap{min-height:480px}.detail .card{height:480px}.detail .art{height:190px}
+.opening{min-height:520px;display:grid;place-items:center;position:relative}.booster{width:260px;height:370px;border-radius:22px;background:linear-gradient(145deg,#1549aa,#ef2d35 60%,#ffd21c);box-shadow:0 25px 70px #000;display:grid;place-items:center;font-size:100px;border:5px solid #f5d94b;transition:.7s;cursor:pointer}.booster.ripped{transform:translateY(-30px) rotate(-5deg) scale(.8);opacity:0}
+.opening-hint{position:absolute;bottom:15px;text-align:center;color:#cad4e7}.reveal{width:min(220px,70vw);animation:reveal .45s ease}.reveal .card-wrap{min-height:370px}.reveal .card{height:370px}
+@keyframes reveal{from{transform:translateY(60px) rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+.stack{display:flex;align-items:center;gap:18px;flex-direction:column}.hit{font-size:28px;font-weight:1000;color:#ffe45c;text-shadow:0 0 22px #ff5;animation:pulse .7s infinite alternate}@keyframes pulse{to{transform:scale(1.08)}}
+.reveal button{border:0;background:var(--yellow);font-weight:1000;padding:10px 15px;border-radius:10px;width:100%}
+.small{color:var(--muted);font-size:13px}.toast{position:fixed;right:18px;bottom:18px;background:#18263c;color:#fff;padding:13px 16px;border-radius:12px;border:1px solid #40516d;display:none;z-index:100}
+@media(max-width:650px){.detail{grid-template-columns:1fr}.detail .card-wrap{width:260px;margin:auto}.detail .card{height:370px}.detail .art{height:130px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+<div class="logo">⚡ MONSTER TCG</div>
+<button type="button" class="tab active" data-tab="shop">Booster-Shop</button>
+<button type="button" class="tab" data-tab="collection">Meine Sammlung</button>
+<button type="button" class="tab" data-tab="info">Über das Spiel</button>
+<div class="spacer"></div><div class="coins">🪙 <span id="coins">500</span></div>
+</nav></header>
+
+<main>
+<section id="shop" class="page active">
+  <div class="hero"><h1>Öffne dein nächstes Booster!</h1><p>Sammle 30 Monster-Karten, jage seltene Holo-Karten und baue deine Sammlung aus. Dein Fortschritt bleibt automatisch im Browser gespeichert.</p></div>
+  <div class="earn"><div><b>🪙 Täglicher Bonus / Münzen verdienen</b><div class="small">Einmal pro Tag 100 Münzen. Zusätzlich kannst du einmal pro Minute 10 Münzen verdienen.</div></div><div><button id="daily">+100 heute</button> <button id="clickCoin">+10 Münzen</button></div></div>
+  <div id="packs" class="grid"></div>
+</section>
+
+<section id="collection" class="page">
+  <div class="hero"><h1>📚 Kartenbinder</h1><p>Entdecke alle Karten. Fehlende Karten werden als Silhouette dargestellt.</p><div class="stats" id="stats"></div></div>
+  <div class="filters">
+    <select id="setFilter"><option value="all">Alle Sets</option></select>
+    <select id="typeFilter"><option value="all">Alle Typen</option></select>
+    <select id="rarityFilter"><option value="all">Alle Seltenheiten</option></select>
+    <label><input id="missing" type="checkbox"> Nur fehlende</label>
+  </div>
+  <div id="cards" class="cards"></div>
+</section>
+
+<section id="info" class="page">
+  <div class="hero"><h1>So funktioniert's</h1><p>Ein eigenständiges, browserbasiertes Fan-TCG mit originalen Monster-Bezeichnungen und eigenem Kartenlayout.</p></div>
+  <div class="grid">
+    <div class="earn"><div><b>Booster</b><p class="small">Jedes Pack enthält exakt 5 Karten: 3 Common, 1 Uncommon und 1 Rare/Ultra-Rare.</p></div></div>
+    <div class="earn"><div><b>Sammlung</b><p class="small">Karten werden dauerhaft in localStorage gespeichert. Doppelte Karten können über die Detailansicht verkauft werden.</p></div></div>
+    <div class="earn"><div><b>Holo</b><p class="small">Rare und Ultra-Rare-Karten haben einen animierten Holo-Schimmer und reagieren auf Mausbewegungen.</p></div></div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal"><div class="modalbox"><button type="button" class="close" id="close">✕</button><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+window.addEventListener("error", function(e) {
+  console.error("Monster TCG Fehler:", e.error || e.message);
+  const t = document.getElementById("toast");
+  if (t) {
+    t.textContent = "JavaScript-Fehler: " + (e.message || "Unbekannter Fehler");
+    t.style.display = "block";
+  }
+});
+
+
+/* =========================
+   KARTENDATENBANK – 30 KARTEN
+   ========================= */
+const CARDS = [
+/* Base Set */
+{id:"B001",set:"Base Set",num:1,name:"Glumanda",hp:50,type:"Feuer",stage:"Basis",emoji:"🔥🦎",rarity:"Common",weak:"Wasser",res:"—",retreat:1,a1:["Glut","🔥",10],a2:["Kratzhieb","⚪",20]},
+{id:"B002",set:"Base Set",num:2,name:"Glutexo",hp:80,type:"Feuer",stage:"Phase 1",emoji:"🔥🦎",rarity:"Uncommon",weak:"Wasser",res:"Pflanze",retreat:1,a1:["Feuerzahn","🔥🔥",30],a2:["Schweifhieb","🔥⚪",50]},
+{id:"B003",set:"Base Set",num:3,name:"Glurak",hp:150,type:"Feuer",stage:"Phase 2",emoji:"🔥🐉",rarity:"Ultra Rare",weak:"Wasser",res:"Kampf",retreat:2,a1:["Flammensturm","🔥🔥",80],a2:["Inferno","🔥🔥🔥",120]},
+{id:"B004",set:"Base Set",num:4,name:"Pikachu",hp:60,type:"Elektro",stage:"Basis",emoji:"⚡🐭",rarity:"Common",weak:"Kampf",res:"—",retreat:1,a1:["Funken","⚡",20],a2:["Donnerschock","⚡⚡",40]},
+{id:"B005",set:"Base Set",num:5,name:"Raichu",hp:100,type:"Elektro",stage:"Phase 1",emoji:"⚡🐭",rarity:"Rare",weak:"Kampf",res:"Metall",retreat:1,a1:["Donnerschlag","⚡⚡",60],a2:["Voltsturm","⚡⚡⚡",90]},
+{id:"B006",set:"Base Set",num:6,name:"Evoli",hp:60,type:"Farblos",stage:"Basis",emoji:"🦊✨",rarity:"Common",weak:"Kampf",res:"—",retreat:1,a1:["Tackle","⚪",20],a2:["Sternsprung","⚪⚪",30]},
+{id:"B007",set:"Base Set",num:7,name:"Taubsi",hp:50,type:"Farblos",stage:"Basis",emoji:"🐦",rarity:"Common",weak:"Elektro",res:"Kampf",retreat:1,a1:["Flügelschlag","⚪",20],a2:["Windstoß","⚪⚪",30]},
+{id:"B008",set:"Base Set",num:8,name:"Bisaknosp",hp:80,type:"Pflanze",stage:"Phase 1",emoji:"🌿🐸",rarity:"Uncommon",weak:"Feuer",res:"Wasser",retreat:2,a1:["Rankenhieb","🌿",30],a2:["Samenbomben","🌿⚪",50]},
+{id:"B009",set:"Base Set",num:9,name:"Bisaflor",hp:140,type:"Pflanze",stage:"Phase 2",emoji:"🌺🐸",rarity:"Rare",weak:"Feuer",res:"Wasser",retreat:2,a1:["Blütenpeitsche","🌿🌿",60],a2:["Solarstrahl","🌿🌿🌿",100]},
+{id:"B010",set:"Base Set",num:10,name:"Mewtu",hp:130,type:"Psycho",stage:"Basis",emoji:"🧬👽",rarity:"Ultra Rare",weak:"Psycho",res:"Kampf",retreat:2,a1:["Psychoklinge","🔮",40],a2:["Psycho-Sturm","🔮🔮🔮",110]},
+
+/* Jungle & Fossil */
+{id:"J011",set:"Dschungel & Fossil",num:1,name:"Schiggy",hp:60,type:"Wasser",stage:"Basis",emoji:"💧🐢",rarity:"Common",weak:"Elektro",res:"Feuer",retreat:1,a1:["Aquaknarre","💧",20],a2:["Panzerschlag","💧⚪",30]},
+{id:"J012",set:"Dschungel & Fossil",num:2,name:"Schillok",hp:90,type:"Wasser",stage:"Phase 1",emoji:"💧🐢",rarity:"Uncommon",weak:"Elektro",res:"Feuer",retreat:2,a1:["Wasserdruck","💧💧",40],a2:["Scherenhieb","💧⚪",60]},
+{id:"J013",set:"Dschungel & Fossil",num:3,name:"Turtok",hp:150,type:"Wasser",stage:"Phase 2",emoji:"💧🐢",rarity:"Ultra Rare",weak:"Elektro",res:"Feuer",retreat:2,a1:["Hydrokanone","💧💧",80],a2:["Wasserfontäne","💧💧💧",120]},
+{id:"J014",set:"Dschungel & Fossil",num:4,name:"Myrapla",hp:50,type:"Pflanze",stage:"Basis",emoji:"🌱🌙",rarity:"Common",weak:"Feuer",res:"Wasser",retreat:1,a1:["Giftpuder","🌿",20],a2:["Stachelspore","🌿⚪",30]},
+{id:"J015",set:"Dschungel & Fossil",num:5,name:"Giflor",hp:110,type:"Pflanze",stage:"Phase 1",emoji:"🌺☠️",rarity:"Uncommon",weak:"Feuer",res:"Wasser",retreat:2,a1:["Giftblüte","🌿",40],a2:["Blütenorkan","🌿🌿⚪",80]},
+{id:"J016",set:"Dschungel & Fossil",num:6,name:"Machollo",hp:70,type:"Kampf",stage:"Basis",emoji:"💪🥊",rarity:"Common",weak:"Psycho",res:"—",retreat:2,a1:["Karateschlag","✊",30],a2:["Wuchtschlag","✊✊",50]},
+{id:"J017",set:"Dschungel & Fossil",num:7,name:"Maschock",hp:100,type:"Kampf",stage:"Phase 1",emoji:"💪🥊",rarity:"Uncommon",weak:"Psycho",res:"Farblos",retreat:2,a1:["Kreuzhieb","✊✊",60],a2:["Bodyslam","✊✊⚪",80]},
+{id:"J018",set:"Dschungel & Fossil",num:8,name:"Kleinstein",hp:60,type:"Kampf",stage:"Basis",emoji:"🪨",rarity:"Common",weak:"Wasser",res:"Elektro",retreat:2,a1:["Steinwurf","✊",20],a2:["Felswurf","✊✊",40]},
+{id:"J019",set:"Dschungel & Fossil",num:9,name:"Aerodactyl",hp:100,type:"Farblos",stage:"Basis",emoji:"🦖🪽",rarity:"Rare",weak:"Elektro",res:"Kampf",retreat:1,a1:["Flügelschlag","⚪",30],a2:["Urzeitsturz","⚪⚪⚪",90]},
+{id:"J020",set:"Dschungel & Fossil",num:10,name:"Relaxo",hp:130,type:"Farblos",stage:"Basis",emoji:"😴🐻",rarity:"Rare",weak:"Kampf",res:"—",retreat:3,a1:["Schlummerhieb","⚪⚪",50],a2:["Gigastoß","⚪⚪⚪",100]},
+
+/* Legenden & Holo-Spezial */
+{id:"L021",set:"Legenden & Holo-Spezial",num:1,name:"Mew",hp:80,type:"Psycho",stage:"Basis",emoji:"🌸🧬",rarity:"Ultra Rare",weak:"Psycho",res:"Kampf",retreat:1,a1:["Psychowelle","🔮",30],a2:["Mystowirbel","🔮🔮",70]},
+{id:"L022",set:"Legenden & Holo-Spezial",num:2,name:"Pikachu V",hp:180,type:"Elektro",stage:"Basis",emoji:"⚡🐭",rarity:"Ultra Rare",weak:"Kampf",res:"Metall",retreat:1,a1:["Voltstoß","⚡",40],a2:["Gigavolt","⚡⚡⚡",130]},
+{id:"L023",set:"Legenden & Holo-Spezial",num:3,name:"Glurak EX",hp:220,type:"Feuer",stage:"Phase 2",emoji:"🔥🐉✨",rarity:"Ultra Rare",weak:"Wasser",res:"Pflanze",retreat:2,a1:["Inferno","🔥🔥",80],a2:["Drachenbrand","🔥🔥🔥⚪",180]},
+{id:"L024",set:"Legenden & Holo-Spezial",num:4,name:"Lucario",hp:110,type:"Kampf",stage:"Basis",emoji:"🥋🐺",rarity:"Rare",weak:"Psycho",res:"Gestein",retreat:1,a1:["Aurasphäre","✊🔮",50],a2:["Auraschlag","✊✊",90]},
+{id:"L025",set:"Legenden & Holo-Spezial",num:5,name:"Gengar",hp:120,type:"Psycho",stage:"Phase 2",emoji:"👻😈",rarity:"Rare",weak:"Psycho",res:"Kampf",retreat:1,a1:["Spukball","🔮",40],a2:["Schattenstoß","🔮🔮",90]},
+{id:"L026",set:"Legenden & Holo-Spezial",num:6,name:"Glaziola",hp:100,type:"Wasser",stage:"Phase 1",emoji:"❄️🦊",rarity:"Uncommon",weak:"Metall",res:"Wasser",retreat:1,a1:["Eisfunke","💧",30],a2:["Froststrahl","💧💧",70]},
+{id:"L027",set:"Legenden & Holo-Spezial",num:7,name:"Arkani",hp:120,type:"Feuer",stage:"Phase 1",emoji:"🔥🐕",rarity:"Rare",weak:"Wasser",res:"Pflanze",retreat:2,a1:["Feuerzahn","🔥",40],a2:["Flammenrad","🔥🔥",90]},
+{id:"L028",set:"Legenden & Holo-Spezial",num:8,name:"Garados",hp:150,type:"Wasser",stage:"Phase 1",emoji:"🌊🐉",rarity:"Ultra Rare",weak:"Elektro",res:"Feuer",retreat:3,a1:["Aqua-Schweif","💧💧",70],a2:["Hydrozerstörer","💧💧💧",130]},
+{id:"L029",set:"Legenden & Holo-Spezial",num:9,name:"Nachtara",hp:100,type:"Psycho",stage:"Phase 1",emoji:"🌑🦊",rarity:"Rare",weak:"Kampf",res:"Psycho",retreat:1,a1:["Finsterblick","🔮",30],a2:["Mondfinsternis","🔮🔮",80]},
+{id:"L030",set:"Legenden & Holo-Spezial",num:10,name:"Pikachu Gold",hp:200,type:"Elektro",stage:"Basis",emoji:"⚡🐭👑",rarity:"Ultra Rare",weak:"Kampf",res:"Metall",retreat:0,a1:["Goldfunke","⚡",60],a2:["Donnerkrone","⚡⚡⚡",160]}
+];
+
+const PACKS=[
+ {id:"base",name:"Base Set",price:100,emoji:"🔥🐉",cls:"base",desc:"Gen-1-Klassiker und starke Feuer-/Elektro-Karten.",focus:"Glurak"},
+ {id:"jungle",name:"Dschungel & Fossil",price:100,emoji:"🌿💧",cls:"jungle",desc:"Pflanze, Wasser und Kampf – mit Fossil-Legenden.",focus:"Bisaflor / Turtok"},
+ {id:"legend",name:"Legenden & Holo-Spezial",price:200,emoji:"⚡🔮",cls:"legend",desc:"Erhöhte Chance auf Ultra-Rares und Holo-Hits.",focus:"Mewtu / Pikachu"}
+];
+
+const KEY="monster_tcg_save_v1";
+const defaults={coins:500,owned:{},lastDaily:0,lastClick:0,opened:0};
+let state=load();
+
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){return {...defaults}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function fmt(n){return new Intl.NumberFormat("de-DE").format(n)}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.style.display="none",2200)}
+function today(){const d=new Date();return d.toISOString().slice(0,10)}
+function cardById(id){return CARDS.find(c=>c.id===id)}
+function raritySymbol(r){return r==="Common"?"●":r==="Uncommon"?"◆":r==="Rare"?"★":"✦"}
+function typeColor(t){return {Feuer:"#d6422f",Wasser:"#2676d7",Pflanze:"#3c9a50",Elektro:"#c49a00",Psycho:"#8b42a8",Kampf:"#9a5937",Farblos:"#65727d"}[t]||"#666"}
+
+function cardHTML(c,owned=0,compact=false){
+ const active=owned>0;
+ return `<div class="card-wrap tilt ${!active?"missing-card":""}" data-id="${c.id}">
+   <div class="card ${c.rarity.toLowerCase().replace(" ","")} ${!active?"inactive":""}">
+    <div class="card-inner">
+      <div class="card-top"><span>${c.name}</span><span class="hp">KP ${c.hp}</span></div>
+      <div class="type-dot" style="--type:${typeColor(c.type)}">${c.type}</div>
+      <div class="art">${active?c.emoji:"?"}</div>
+      <div class="card-name">${active?c.name:"Unbekannte Karte"}</div>
+      <div class="stage">${c.stage} · #${String(c.num).padStart(3,"0")}/030</div>
+      <div class="attack"><span>${c.a1[1]} ${c.a1[0]}</span><b>${c.a1[2]}</b></div>
+      <div class="attack"><span>${c.a2[1]} ${c.a2[0]}</span><b>${c.a2[2]}</b></div>
+      <div class="bottom"><span>− ${c.weak} · + ${c.res} · ↯ ${c.retreat}</span><span class="rarity">${raritySymbol(c.rarity)}</span></div>
+      ${compact?"":`<button class="card-btn" data-open="${c.id}">${active?"Details":"Noch nicht gefunden"}</button>`}
+    </div>
+   </div>
+ </div>`;
+}
+
+function renderCoins(){document.getElementById("coins").textContent=fmt(state.coins)}
+function renderPacks(){
+ document.getElementById("packs").innerHTML=PACKS.map(p=>`<div class="pack ${p.cls}">
+   <div><div class="pack-art">${p.emoji}</div><h2>${p.name}</h2><p>${p.desc}</p><p class="small">Motiv: ${p.focus}</p></div>
+   <div><div class="price">🪙 ${p.price}</div><button class="buy" data-buy="${p.id}">Booster kaufen</button></div>
+ </div>`).join("");
+}
+function populateFilters(){
+ const set=document.getElementById("setFilter"), type=document.getElementById("typeFilter"), rar=document.getElementById("rarityFilter");
+ set.innerHTML='<option value="all">Alle Sets</option>'+[...new Set(CARDS.map(c=>c.set))].map(x=>`<option>${x}</option>`).join("");
+ type.innerHTML='<option value="all">Alle Typen</option>'+[...new Set(CARDS.map(c=>c.type))].map(x=>`<option>${x}</option>`).join("");
+ rar.innerHTML='<option value="all">Alle Seltenheiten</option>'+[...new Set(CARDS.map(c=>c.rarity))].map(x=>`<option>${x}</option>`).join("");
+}
+function renderCollection(){
+ const set=document.getElementById("setFilter").value,type=document.getElementById("typeFilter").value,rar=document.getElementById("rarityFilter").value,missing=document.getElementById("missing").checked;
+ const filtered=CARDS.filter(c=>(set==="all"||c.set===set)&&(type==="all"||c.type===type)&&(rar==="all"||c.rarity===rar)&&(!missing||(state.owned[c.id]||0)===0));
+ const have=CARDS.filter(c=>(state.owned[c.id]||0)>0).length;
+ document.getElementById("stats").innerHTML=`<span class="pill">📖 ${have}/30 Karten entdeckt</span><span class="pill">🎴 ${fmt(Object.values(state.owned).reduce((a,b)=>a+b,0))} Karten insgesamt</span><span class="pill">📦 ${state.opened} Booster geöffnet</span>`;
+ document.getElementById("cards").innerHTML=filtered.length?filtered.map(c=>cardHTML(c,state.owned[c.id]||0)).join(""):`<div class="empty">Keine Karten passen zu deinen Filtern.</div>`;
+}
+function renderAll(){renderCoins();renderPacks();renderCollection();attachTilts()}
+
+function openModal(id){
+ const c=cardById(id), count=state.owned[id]||0;
+ const sell=Math.max(10,Math.round((c.rarity==="Common"?15:c.rarity==="Uncommon"?30:c.rarity==="Rare"?60:150)));
+ document.getElementById("modalContent").innerHTML=`<div class="detail">
+  <div>${cardHTML(c,count,true)}</div>
+  <div><h2>${c.name}</h2><p class="small">${c.set} · #${String(c.num).padStart(3,"0")}/030 · ${c.rarity}</p>
+  <p>Du besitzt <b>x${count}</b>.</p>
+  ${count>1?`<button class="buy" id="sell">Eine doppelte Karte für 🪙 ${sell} verkaufen</button>`:`<div class="small">Du brauchst mindestens zwei Exemplare, um eine Karte zu verkaufen.</div>`}
+  <hr style="border-color:#2d3950;margin:20px 0"><p><b>Attacken:</b> ${c.a1[0]} (${c.a1[2]}) · ${c.a2[0]} (${c.a2[2]})</p><p><b>Schwäche:</b> ${c.weak} · <b>Resistenz:</b> ${c.res} · <b>Rückzug:</b> ${c.retreat}</p>
+  </div></div>`;
+ document.getElementById("modal").classList.add("show");
+ if(count>1)document.getElementById("sell").onclick=()=>{state.owned[id]--;state.coins+=sell;save();openModal(id);toast(`Karte verkauft: +🪙 ${sell}`)};
+ attachTilts();
+}
+function buyPack(id){
+ const p=PACKS.find(x=>x.id===id); if(state.coins<p.price){toast("Nicht genug Münzen! Verdiene zuerst welche.");return}
+ state.coins-=p.price;state.opened++;save();startOpening(p);
+}
+function pickFrom(arr,n){return [...arr].sort(()=>Math.random()-.5).slice(0,n)}
+function makePack(p){
+ const setName=p.id==="base"?"Base Set":p.id==="jungle"?"Dschungel & Fossil":"Legenden & Holo-Spezial";
+ const set=CARDS.filter(c=>c.set===setName);
+ const commons=set.filter(c=>c.rarity==="Common"), uncommons=set.filter(c=>c.rarity==="Uncommon"), rare=set.filter(c=>c.rarity==="Rare"||c.rarity==="Ultra Rare");
+ let r;
+ if(p.id==="legend"){
+   const ultra=rare.filter(c=>c.rarity==="Ultra Rare");
+   r=Math.random()<.48?pickFrom(ultra,1)[0]:pickFrom(rare,1)[0];
+ }else r=pickFrom(rare,1)[0];
+ return [...pickFrom(commons,3),...pickFrom(uncommons,1),r];
+}
+let opening={cards:[],index:0,pack:null};
+function startOpening(p){
+ opening={cards:makePack(p),index:0,pack:p};
+ document.getElementById("modalContent").innerHTML=`<div class="opening"><div class="booster" id="booster">${p.emoji}</div><div class="opening-hint">Klicke auf das Booster, um es aufzureißen.</div></div>`;
+ document.getElementById("modal").classList.add("show");
+ document.getElementById("booster").onclick=()=>{document.getElementById("booster").classList.add("ripped");setTimeout(showNext,650)};
+}
+function showNext(){
+ if(opening.index>=opening.cards.length){finishOpening();return}
+ const c=opening.cards[opening.index], isHit=c.rarity==="Rare"||c.rarity==="Ultra Rare";
+ document.getElementById("modalContent").innerHTML=`<div class="opening"><div class="stack">
+   ${isHit?`<div class="hit">${c.rarity==="Ultra Rare"?"✨ ULTRA RARE!":"★ RARE!"}</div>`:""}
+   <div class="reveal">${cardHTML(c,1,true)}<button id="nextCard">${opening.index===4?"Sammlung sichern":"Nächste Karte"} →</button></div>
+   <div class="small">Karte ${opening.index+1} / 5</div>
+ </div></div>`;
+ document.getElementById("nextCard").onclick=()=>{state.owned[c.id]=(state.owned[c.id]||0)+1;save();opening.index++;showNext()};
+ attachTilts();
+}
+function finishOpening(){
+ document.getElementById("modalContent").innerHTML=`<div class="opening"><div style="text-align:center"><div class="hit">🎉 Booster komplett!</div><p>Alle 5 Karten wurden deiner Sammlung hinzugefügt.</p><button class="buy" id="done">Zur Sammlung</button></div></div>`;
+ document.getElementById("done").onclick=()=>{closeModal();document.querySelector('[data-tab="collection"]').click()};
+}
+function closeModal(){document.getElementById("modal").classList.remove("show");renderAll()}
+function attachTilts(){
+ document.querySelectorAll(".tilt").forEach(w=>{
+  if(w.dataset.tilt)return;w.dataset.tilt=1;
+  w.addEventListener("mousemove",e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const c=w.querySelector(".card");if(c)c.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.02)`});
+  w.addEventListener("mouseleave",()=>{const c=w.querySelector(".card");if(c)c.style.transform=""});
+ });
+}
+document.addEventListener("click",e=>{
+ const tab=e.target.closest(".tab");if(tab){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));tab.classList.add("active");document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(tab.dataset.tab).classList.add("active");renderAll()}
+ const buy=e.target.closest("[data-buy]");if(buy)buyPack(buy.dataset.buy);
+ const op=e.target.closest("[data-open]");if(op&&(state.owned[op.dataset.open]||0)>0)openModal(op.dataset.open);
+});
+document.getElementById("close").onclick=closeModal;
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+["setFilter","typeFilter","rarityFilter","missing"].forEach(id=>document.getElementById(id).addEventListener("change",renderCollection));
+document.getElementById("daily").onclick=()=>{
+ if(state.lastDaily===today()){toast("Den täglichen Bonus hast du heute schon abgeholt.");return}
+ state.coins+=100;state.lastDaily=today();save();toast("+🪙 100 Tagesbonus!");
+};
+document.getElementById("clickCoin").onclick=()=>{
+ const now=Date.now();if(now-state.lastClick<60000){toast("Der Münz-Klick ist nur einmal pro Minute verfügbar.");return}
+ state.coins+=10;state.lastClick=now;save();toast("+🪙 10 Münzen!");
+};
+populateFilters();renderAll();
+</script>
+</body>
+</html>
